@@ -1,178 +1,152 @@
-# AppSolve Application Blocks - Node.js Starter
+# AppSolve Application Blocks - Storage Core
 
-A comprehensive Node.js development starter template featuring a complete development environment using VS Code dev containers. This starter provides everything you need to quickly bootstrap a modern Node.js project with TypeScript support and best practices.
+TypeScript interfaces for unified storage providers in AppSolve Application Blocks.
 
-## Features
-
-- **Dev Container Ready**: Complete development environment using Docker
-- **Node.js 22**: Latest LTS version with npm pre-installed
-- **TypeScript Support**: TypeScript compiler pre-configured
-- **Code Formatting**: Prettier integration with auto-format on save
-- **Enhanced UI**: Material Icon Theme for better file recognition
-- **GitHub Copilot**: AI-powered code assistance
-- **ESLint**: Code linting for quality assurance
-- **REST Client**: Built-in HTTP client for API testing
-
-## Quick Start
-
-### Prerequisites
-
-- [Visual Studio Code](https://code.visualstudio.com/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-
-### Getting Started
-
-1. **Clone or use this template**:
-   ```bash
-   git clone https://github.com/cmeegamarachchi/aab_node
-   cd aab_node
-   ```
-
-2. **Open in VS Code**:
-   ```bash
-   code .
-   ```
-
-3. **Reopen in Container**:
-   - VS Code will detect the dev container configuration
-   - Click "Reopen in Container" when prompted
-   - Or use Command Palette (`Ctrl+Shift+P`) → "Dev Containers: Reopen in Container"
-
-4. **Start developing**:
-   - The container will automatically build with all dependencies
-   - Your development environment is ready to use!
-
-## Development Environment
-
-### Included Tools
-
-- **Node.js 22** - Latest LTS runtime
-- **npm** - Package manager
-- **TypeScript Compiler (tsc)** - For TypeScript compilation
-- **ESLint** - Code linting and quality checks
-- **Prettier** - Code formatting (width: 120 characters)
-- **Git** - Version control (built from source)
-
-### VS Code Extensions
-
-- **Prettier** - Code formatter with auto-format on save
-- **Material Icon Theme** - Enhanced file icons
-- **GitHub Copilot** - AI-powered code suggestions
-- **REST Client** - HTTP client for API testing
-
-### Formatting Configuration
-
-- **Print Width**: 120 characters
-- **Auto-format on save** for:
-  - TypeScript files
-  - JavaScript files
-  - JSON files
-
-## Project Structure
-
-```
-aab_node/
-├── .devcontainer/
-│   ├── devcontainer.json    # Dev container configuration
-│   └── Dockerfile          # Container image definition
-└── README.md               # This file
-```
-
-## Available Commands
-
-Since this is a starter template, you'll need to add your own `package.json` and scripts. Here are some common commands you might want to add:
+## Installation
 
 ```bash
-# Initialize your project
-npm init -y
-
-# Install dependencies
-npm install
-
-# Add TypeScript configuration
-npx tsc --init
-
-# Install common development dependencies
-npm install -D typescript @types/node eslint prettier
-
-# Run your application
-npm start
-
-# Build TypeScript
-npm run build
-
-# Run tests
-npm test
-
-# Lint code
-npm run lint
-
-# Format code
-npm run format
+npm install aab_node_storage_core
 ```
 
-## Customization
+## Usage
 
-### Adding Dependencies
+This package provides a TypeScript interface for implementing storage providers with a unified API.
 
-Install packages as you normally would:
-```bash
-npm install express
-npm install -D @types/express
-```
+### Basic Storage Provider Interface
 
-### Modifying Dev Container
+```typescript
+import { StorageProvider } from 'aab_node_storage_core';
 
-Edit [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) to:
-- Add port forwarding for your application
-- Install additional VS Code extensions
-- Modify container settings
-- Add environment variables
+class MyStorageProvider implements StorageProvider {
+  async list(path: string): Promise<string[]> {
+    // Implementation for listing files/directories
+  }
 
-### Adding Scripts
+  async get(path: string): Promise<Buffer> {
+    // Implementation for getting file contents
+  }
 
-Create or modify `package.json` to add your build, test, and run scripts:
+  async put(path: string, data: Buffer): Promise<void> {
+    // Implementation for storing data
+  }
 
-```json
-{
-  "scripts": {
-    "start": "node dist/index.js",
-    "build": "tsc",
-    "dev": "ts-node src/index.ts",
-    "test": "jest",
-    "lint": "eslint src/**/*.ts",
-    "format": "prettier --write src/**/*.ts"
+  async delete(path: string): Promise<void> {
+    // Implementation for deleting files/directories
   }
 }
 ```
 
-## Browser Integration
+## Available Interface
 
-Open web pages in your host's default browser:
-```bash
-"$BROWSER" http://localhost:3000
-```
+### StorageProvider
 
-## Contributing
+The core `StorageProvider` interface provides basic storage operations:
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test your changes
-5. Submit a pull request
+- `list(path: string): Promise<string[]>` - List files and directories
+- `get(path: string): Promise<Buffer>` - Get file contents
+- `put(path: string, data: Buffer): Promise<void>` - Store data
+- `delete(path: string): Promise<void>` - Delete files/directories
+
+## TypeScript Support
+
+This package is written in TypeScript and includes full type definitions. No additional `@types` packages are needed.
+
+## Publishing to npm
+
+To publish this package to npm, follow these steps:
+
+### Prerequisites
+
+1. Create an npm account at [npmjs.com](https://www.npmjs.com/) if you don't have one
+2. Login to npm in your terminal:
+   ```bash
+   npm login
+   ```
+3. Verify your login:
+   ```bash
+   npm whoami
+   ```
+
+### Publishing Steps
+
+1. Update the version in `package.json` (follow [semantic versioning](https://semver.org/)):
+   ```bash
+   # For patch releases (bug fixes)
+   npm version patch
+   
+   # For minor releases (new features)
+   npm version minor
+   
+   # For major releases (breaking changes)
+   npm version major
+   ```
+
+2. Build the package (this happens automatically during publish due to `prepublishOnly` script):
+   ```bash
+   npm run build
+   ```
+
+3. Test the package contents before publishing:
+   ```bash
+   npm pack --dry-run
+   ```
+
+4. Publish to npm:
+   ```bash
+   npm publish
+   ```
+
+### Publishing to a Scoped Package (Optional)
+
+If you want to publish under a scope (e.g., `@your-org/aab_node_storage_core`):
+
+1. Update package name in `package.json`:
+   ```json
+   {
+     "name": "@your-org/aab_node_storage_core"
+   }
+   ```
+
+2. Publish with public access:
+   ```bash
+   npm publish --access public
+   ```
+
+### Automated Publishing (Optional)
+
+For automated publishing via CI/CD, you can:
+
+1. Generate an npm token:
+   ```bash
+   npm token create
+   ```
+
+2. Add to your CI environment as `NPM_TOKEN`
+
+3. Use in CI script:
+   ```bash
+   echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > ~/.npmrc
+   npm publish
+   ```
+
+### Verification
+
+After publishing, verify your package:
+
+1. Check on npmjs.com: Visit `https://www.npmjs.com/package/aab_node_storage_core`
+2. Test installation:
+   ```bash
+   npm install aab_node_storage_core
+   ```
 
 ## License
 
-This project is open source. Please add your preferred license.
+ISC
 
-## Support
+## Contributing
 
-For issues and questions:
-- Check the [VS Code Dev Containers documentation](https://code.visualstudio.com/docs/devcontainers/containers)
-- Review the [Node.js documentation](https://nodejs.org/docs/)
-- Check [TypeScript documentation](https://www.typescriptlang.org/docs/)
+Issues and pull requests are welcome on [GitHub](https://github.com/cmeegamarachchi/aab_node_storage_core).
 
----
+## Author
 
-**Happy coding!**
+Chintana Meegamarachchi

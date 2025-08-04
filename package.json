@@ -1,0 +1,42 @@
+{
+  "name": "aab_node_storage_core",
+  "version": "1.0.0",
+  "description": "AppSolve Application Blocks - Storage Core TypeScript Interfaces",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run clean && npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "typescript": "^5.9.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmeegamarachchi/aab_node_storage_core.git"
+  },
+  "keywords": [
+    "typescript",
+    "interfaces",
+    "storage",
+    "provider",
+    "appsolve",
+    "application-blocks",
+    "unified-api",
+    "file-storage",
+    "buffer"
+  ],
+  "author": "Chintana Meegamarachchi",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cmeegamarachchi/aab_node_storage_core/issues"
+  },
+  "homepage": "https://github.com/cmeegamarachchi/aab_node_storage_core#readme"
+}
